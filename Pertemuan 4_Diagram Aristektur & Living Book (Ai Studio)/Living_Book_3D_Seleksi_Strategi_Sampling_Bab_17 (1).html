@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>The Living Book 3D: Fase 02 — Seleksi Strategi Sampling (Bab 17 Arens)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter base tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Virtual desk & book tokens */
+      --desk-bg: #e7e0cf;
+      --desk-grid: #d4cab4;
+      --book-spine: #d2c7ae;
+      --book-gutter: #b8aa8b;
+      --stage-bg: #f3eee1;
+
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --book-shadow: 0 18px 42px color-mix(in srgb, var(--primary) 16%, transparent);
+
+      /* Shared tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      --positive-wash: color-mix(in srgb, var(--positive) 11%, var(--surface-container-low));
+      --warning-wash: color-mix(in srgb, var(--warning) 13%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1vw, 1.9rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.4vw, 1.325rem);
+      --body-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-paper-theme="sepia"] {
+      --background: #f1e8d6;
+      --surface-container-low: #f8f1e2;
+      --surface-container: #e6dac2;
+      --surface-container-high: #dbccb0;
+      --desk-bg: #dfd2ba;
+      --desk-grid: #cbbba0;
+      --book-spine: #c6b595;
+      --book-gutter: #a89674;
+      --stage-bg: #ede2cc;
+      --on-surface: #251f18;
+      --on-surface-variant: #594f43;
+      --outline: #9b7843;
+      --outline-variant: #cfbfa2;
+    }
+
+    [data-paper-theme="night"] {
+      color-scheme: dark;
+      --background: #10172a;
+      --surface-container-low: #1a2338;
+      --surface-container: #212c45;
+      --surface-container-high: #2a3654;
+      --desk-bg: #0b101d;
+      --desk-grid: #192238;
+      --book-spine: #26324d;
+      --book-gutter: #344468;
+      --stage-bg: #141d31;
+      --on-surface: #ece6d8;
+      --on-surface-variant: #b3bac9;
+      --outline: #c9ad7a;
+      --outline-variant: #34415e;
+      --primary: #c2cbe0;
+      --on-primary: #14213d;
+      --primary-container: #263352;
+      --on-primary-container: #ece6d8;
+      --secondary: #8fb3a3;
+      --tertiary: #d4b882;
+      --error: #e07a7a;
+      --on-error: #10172a;
+      --positive: #8fb3a3;
+      --warning: #d4b882;
+      --focus: #c9ad7a;
+      --data-1: #9bb3e0;
+      --data-2: #d4b882;
+      --data-3: #8fb3a3;
+      --data-4: #7da1cf;
+      --data-context: #4b5978;
+      --book-shadow: 0 22px 48px color-mix(in srgb, var(--desk-bg) 75%, transparent);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--desk-bg);
+      background-image:
+        linear-gradient(to right, var(--desk-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--desk-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Charter Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    [data-paper-theme="night"] .title-band {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .title-band-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      margin: 0 0 var(--space-xs);
+    }
+
+    [data-paper-theme="night"] .title-kicker {
+      color: var(--outline);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-primary);
+    }
+
+    [data-paper-theme="night"] .title-band h1 {
+      color: var(--on-surface);
+    }
+
+    .title-band .lede {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      max-width: 66ch;
+    }
+
+    [data-paper-theme="night"] .title-band .lede {
+      color: var(--on-surface-variant);
+    }
+
+    /* Toolbar in Title Band */
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tool-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid color-mix(in srgb, var(--outline) 70%, transparent);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: color-mix(in srgb, var(--on-primary) 6%, transparent);
+    }
+
+    [data-paper-theme="night"] .tool-group {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    .toolbar-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    [data-paper-theme="night"] .toolbar-btn {
+      color: var(--on-surface);
+    }
+
+    .toolbar-btn:hover {
+      background: color-mix(in srgb, var(--on-primary) 14%, transparent);
+    }
+
+    .toolbar-btn[aria-pressed="true"] {
+      background: var(--outline);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    [data-paper-theme="night"] .toolbar-btn[aria-pressed="true"] {
+      color: var(--on-primary);
+    }
+
+    .toolbar-standalone {
+      border: 1px solid color-mix(in srgb, var(--outline) 75%, transparent);
+      border-radius: var(--rounded);
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .workspace * { min-width: 0; }
+
+    body.teacher-mode .workspace {
+      max-width: 1560px;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    body.teacher-mode {
+      --body-size: clamp(1.04rem, 1rem + 0.25vw, 1.15rem);
+    }
+
+    /* Teacher Mode Presentation Bar */
+    .teacher-bar {
+      display: none;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    body.teacher-mode .teacher-bar {
+      display: flex;
+    }
+
+    .teacher-bar-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .teacher-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* The Living Book Two-Page Spread */
+    .living-book-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--book-shadow);
+      border-radius: var(--rounded-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-running-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: var(--hairline);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .book-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) 16px minmax(0, 1.16fr);
+      align-items: stretch;
+    }
+
+    .book-page {
+      padding: var(--space-xl);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .book-page-left {
+      background: linear-gradient(to left, color-mix(in srgb, var(--book-gutter) 14%, var(--background)) 0%, var(--background) 8%);
+    }
+
+    .book-page-right {
+      background: linear-gradient(to right, color-mix(in srgb, var(--book-gutter) 14%, var(--background)) 0%, var(--background) 8%);
+    }
+
+    .book-spine-gutter {
+      background: linear-gradient(
+        to right,
+        var(--book-spine) 0%,
+        var(--book-gutter) 45%,
+        var(--book-spine) 100%
+      );
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      position: relative;
+    }
+
+    .book-spine-gutter::after {
+      content: "";
+      position: absolute;
+      inset: var(--space-md) 5px;
+      border-left: 1px dashed color-mix(in srgb, var(--on-surface) 22%, transparent);
+    }
+
+    .page-folio {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Heads (Charter treatment) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Case Dilemma Box */
+    .dilemma-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .case-facts-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .fact-chip {
+      display: grid;
+      gap: 2px;
+    }
+
+    .fact-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .fact-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    /* Predict-then-Reveal Interactive Flap */
+    .predict-flap {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .predict-header {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .predict-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+
+    .predict-body {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .predict-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .predict-option-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .predict-option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .predict-option-btn[aria-checked="true"] {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .option-tag {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .predict-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Hidden scientific flap */
+    .reveal-panel {
+      border-top: var(--brass-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .reveal-panel[hidden] {
+      display: none;
+    }
+
+    .reveal-verdict {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .reveal-verdict.is-correct {
+      background: var(--positive-wash);
+      color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+
+    .reveal-verdict.is-review {
+      background: var(--warning-wash);
+      color: var(--warning);
+      border-left: 3px solid var(--warning);
+    }
+
+    .locked-note {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    /* Telemetry Formula Cards on Left Page */
+    .formula-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .formula-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--data-1);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .formula-card.is-mus { border-left-color: var(--data-2); }
+    .formula-card.is-var { border-left-color: var(--data-3); }
+
+    .formula-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .formula-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .formula-n {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .formula-math {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-sub {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Right Page: 3D Viewport & Controls */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 6px var(--space-sm);
+      min-height: 36px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .preset-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Three.js Stage */
+    .three-stage-wrap {
+      position: relative;
+      background: var(--stage-bg);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      min-height: 440px;
+      height: 450px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #three-canvas-host {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      cursor: grab;
+    }
+
+    #three-canvas-host:active {
+      cursor: grabbing;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 4px var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .hud-pill.is-rec {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      pointer-events: none;
+    }
+
+    .stage-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      pointer-events: auto;
+    }
+
+    .stage-btn {
+      appearance: none;
+      background: color-mix(in srgb, var(--surface-container-low) 94%, transparent);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 6px 10px;
+      min-height: 36px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-btn:hover {
+      background: var(--primary-container);
+    }
+
+    .stage-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Projected 3D Hotspot Labels */
+    .hotspot-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      appearance: none;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--leaf-underline);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .hotspot-pin:hover,
+    .hotspot-pin.is-focused {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .hotspot-pin.is-recommended::after {
+      content: " ★";
+      color: var(--tertiary);
+    }
+
+    .hotspot-pin.is-focused.is-recommended::after {
+      color: var(--outline);
+    }
+
+    /* 3D Pillar Inspector Drawer */
+    .pillar-inspector {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inspector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-chip {
+      appearance: none;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      min-height: 34px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .tab-chip[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .anatomy-layers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .layer-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .layer-box-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: 2px;
+    }
+
+    .layer-box-text {
+      font-size: 0.84rem;
+      color: var(--on-surface);
+    }
+
+    /* Controller Panel (Sliders + Outputs) */
+    .controller-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .control-field {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label-row label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .control-readout {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 6px 8px;
+      min-height: 36px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: 24px;
+      cursor: pointer;
+    }
+
+    .aria-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .aria-btn {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 6px;
+      min-height: 38px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .aria-btn[aria-checked="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .advanced-var-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Dynamic Output Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .figure-card.is-recommended {
+      background: var(--positive-wash);
+      border-top-color: var(--positive);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-card.is-recommended .figure-delta {
+      color: var(--positive);
+    }
+
+    /* Worksheet Section: Matriks Seleksi Strategi */
+    .worksheet-section {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--book-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .worksheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .condition-switches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .switch-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .switch-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: block;
+      color: var(--on-surface);
+    }
+
+    .switch-desc {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Dynamic Recommendation Banner */
+    .recommendation-banner {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .rec-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .rec-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .rec-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Matrix Table (Charter Table rules: no vertical lines, high-band header, tabular figures) */
+    .table-scroll {
+      overflow-x: auto;
+      border-bottom: var(--brass-rule);
+    }
+
+    .strategy-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .strategy-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+    }
+
+    .strategy-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .strategy-table tbody th {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-weight: 600;
+      color: var(--on-surface);
+      width: 19%;
+    }
+
+    .strategy-table tbody tr:hover td,
+    .strategy-table tbody tr:hover th {
+      background: color-mix(in srgb, var(--surface-container) 45%, transparent);
+    }
+
+    .strategy-table td.is-col-best,
+    .strategy-table th.is-col-best {
+      background: color-mix(in srgb, var(--positive) 8%, var(--surface-container-low));
+    }
+
+    .status-stamp {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid currentColor;
+    }
+
+    .status-stamp.is-ok {
+      color: var(--positive);
+      background: var(--positive-wash);
+    }
+
+    .status-stamp.is-warn {
+      color: var(--warning);
+      background: var(--warning-wash);
+    }
+
+    .status-stamp.is-bad {
+      color: var(--error);
+      background: var(--error-wash);
+    }
+
+    .tabular-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 600;
+    }
+
+    /* Reference Footer */
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1020px) {
+      .book-spread {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .book-spine-gutter {
+        height: 12px;
+        border-left: none;
+        border-right: none;
+        border-top: var(--hairline);
+        border-bottom: var(--hairline);
+      }
+      .book-spine-gutter::after { display: none; }
+      .book-page-left, .book-page-right {
+        background: var(--background);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-md); }
+      .workspace { padding: var(--space-sm); gap: var(--space-md); }
+      .book-page { padding: var(--space-md); }
+      .worksheet-section { padding: var(--space-md); }
+      .sliders-grid,
+      .telemetry-strip,
+      .anatomy-layers,
+      .advanced-var-row,
+      .case-facts-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .three-stage-wrap {
+        min-height: 360px;
+        height: 360px;
+      }
+      #three-canvas-host {
+        min-height: 360px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-paper-theme="cream">
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="title-kicker">Buku Hidup 3D · Pengujian Rincian Saldo (Bab 17 Arens Ed. 18)</p>
+        <h1>Fase 02 — Seleksi Strategi Sampling</h1>
+        <p class="lede">Menimbang struktur populasi, arah salah saji, dan risiko akseptansi keliru (ARIA) antara pendekatan Nonstatistik, Monetary Unit Sampling (MUS), dan Variables Sampling secara spasial dan matematis.</p>
+      </div>
+      <div class="toolbar-actions" role="toolbar" aria-label="Pengaturan Buku Hidup 3D">
+        <div class="tool-group" role="group" aria-label="Tema Kertas">
+          <button type="button" class="toolbar-btn" id="theme-cream" onclick="setPaperTheme('cream')" aria-pressed="true">Krim</button>
+          <button type="button" class="toolbar-btn" id="theme-sepia" onclick="setPaperTheme('sepia')" aria-pressed="false">Sepia</button>
+          <button type="button" class="toolbar-btn" id="theme-night" onclick="setPaperTheme('night')" aria-pressed="false">Malam</button>
+        </div>
+        <button type="button" class="toolbar-btn toolbar-standalone" id="btn-audio" onclick="toggleAudio()" aria-pressed="true">Audio Kertas: ON</button>
+        <button type="button" class="toolbar-btn toolbar-standalone" id="btn-teacher" onclick="toggleTeacherMode()" aria-pressed="false">Mode Dosen</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <section class="teacher-bar" aria-label="Panel Kontrol Mode Dosen">
+      <div>
+        <p class="teacher-bar-title">Mode Presentasi Dosen Aktif</p>
+        <p class="formula-sub">Gunakan kontrol cepat di kanan untuk demonstrasi kelas dan poling prediksi mahasiswa.</p>
+      </div>
+      <div class="teacher-controls">
+        <button type="button" class="btn-secondary" onclick="applyPreset('dilemma')">Skenario 1: Kasus Dilema</button>
+        <button type="button" class="btn-secondary" onclick="applyPreset('arens17_6')">Skenario 2: Tabel 17-6 Arens</button>
+        <button type="button" class="btn-secondary" onclick="applyPreset('stratified')">Skenario 3: Populasi Kecil</button>
+        <button type="button" class="btn-secondary" onclick="toggleExplodedView()">Urai Lapisan 3D</button>
+        <button type="button" class="btn-secondary" onclick="resetPredictFlap(this)">Ulang Poling Tebakan</button>
+      </div>
+    </section>
+
+    <!-- THE LIVING BOOK: TWO-PAGE SPREAD -->
+    <article class="living-book-frame" aria-label="Buku Terbuka Dua Halaman: Narasi dan Mesin Simulasi 3D">
+      <div class="book-running-head">
+        <span>BAGIAN III · FASE III PROSES AUDIT — PENGUJIAN RINCIAN SALDO</span>
+        <span>HALAMAN 610 – 637 · ARENS, ELDER, BEASLEY, HOGAN (2023)</span>
+      </div>
+
+      <div class="book-spread">
+
+        <!-- HALAMAN KIRI: NARRATIVE & COGNITION -->
+        <section class="book-page book-page-left" aria-label="Halaman Kiri: Narasi dan Kognisi Audit">
+          <div class="section-head">
+            <p class="section-kicker">Halaman Kiri · Narasi &amp; Kognisi</p>
+            <h2>Dilema Kasus &amp; Hipotesis Auditor</h2>
+          </div>
+
+          <div class="dilemma-card">
+            <h3 class="subhead-title">1. Dilema Kasus Nyata: Piutang Usaha PT Nusantara</h3>
+            <p>Anda ditugaskan memimpin audit saldo Piutang Usaha pada akhir tahun buku. Dari buku besar pembantu ditemukan <strong>42 akun bersaldo kredit (negatif)</strong> akibat uang muka dan retur yang belum dikompensasikan, serta riwayat salah saji <strong>dua arah</strong> (<em>overstatement</em> dan <em>understatement</em>).</p>
+            <div class="case-facts-row">
+              <div class="fact-chip">
+                <span class="fact-label">Nilai Buku (BV)</span>
+                <span class="fact-val">$5.000.000</span>
+              </div>
+              <div class="fact-chip">
+                <span class="fact-label">Akun Fisik (N)</span>
+                <span class="fact-val">1.200 akun</span>
+              </div>
+              <div class="fact-chip">
+                <span class="fact-label">Salah Saji Awal</span>
+                <span class="fact-val">Dua Arah (EPM &gt; 0)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREDICT THEN REVEAL FLAP -->
+          <div class="predict-flap" id="predict-flap">
+            <div class="predict-header">
+              <h3 class="subhead-title" style="margin:0;">2. Tebak lalu Buktikan</h3>
+              <span class="predict-badge" id="predict-status-badge">Menunggu Prediksi</span>
+            </div>
+            <div class="predict-body">
+              <p>Sebelum memanipulasi parameter di halaman kanan, tentukan strategi sampling manakah yang paling sahih secara teoretis untuk menguji saldo piutang dengan <strong>saldo kredit/negatif</strong> dan <strong>salah saji dua arah</strong>?</p>
+
+              <div class="predict-options" role="radiogroup" aria-label="Pilihan Hipotesis Strategi Sampling">
+                <button type="button" class="predict-option-btn" id="opt-mus" onclick="selectPrediction('mus')" role="radio" aria-checked="false">
+                  <span class="option-tag">A</span>
+                  <span><strong>Monetary Unit Sampling (MUS / PPS)</strong> — memilih unit $1 agar akun bersaldo besar otomatis lebih sering teruji.</span>
+                </button>
+                <button type="button" class="predict-option-btn" id="opt-var" onclick="selectPrediction('var')" role="radio" aria-checked="false">
+                  <span class="option-tag">B</span>
+                  <span><strong>Variables Sampling (Difference Estimation)</strong> — berbasis inferensi rata-rata fisik yang mengakomodasi saldo kredit/nol dan salah saji dua arah.</span>
+                </button>
+                <button type="button" class="predict-option-btn" id="opt-nonstat" onclick="selectPrediction('nonstat')" role="radio" aria-checked="false">
+                  <span class="option-tag">C</span>
+                  <span><strong>Nonstatistik Tanpa Stratifikasi</strong> — cukup memilih sampel acak sederhana karena ukuran populasi melebihi seribu akun.</span>
+                </button>
+              </div>
+
+              <div class="predict-actions">
+                <span class="locked-note" id="predict-hint">Pilih salah satu opsi di atas untuk membuka kunci pembuktian ilmiah.</span>
+                <button type="button" class="btn-primary" id="btn-reveal" onclick="revealProof()" disabled>Singkap Penjelasan Ilmiah</button>
+              </div>
+            </div>
+
+            <div class="reveal-panel" id="reveal-panel" hidden>
+              <div class="reveal-verdict" id="reveal-verdict"></div>
+              <p><strong>Pembuktian Bab 17 Arens:</strong> MUS mendefinisikan unit sampling sebagai setiap <strong>$1 positif</strong> dalam saldo tercatat. Akibatnya, akun bersaldo nol atau negatif (kredit) memiliki probabilitas pemilihan nol dan harus dipisahkan atau ditangani di luar desain MUS standar.</p>
+              <p>Sebaliknya, <strong>Variables Sampling (Difference Estimation)</strong> menggunakan unit fisik akun sebagai unit sampling sehingga saldo nol, kredit, maupun salah saji <em>overstatement</em> dan <em>understatement</em> terukur dalam satu distribusi normal yang sahih. Gunakan panel slider di halaman kanan untuk membandingkan kapan MUS kembali unggul (seperti skenario Tabel 17-6 Arens).</p>
+            </div>
+          </div>
+
+          <!-- LIVE MATHEMATICAL FORMULA TELEMETRY -->
+          <div>
+            <h3 class="subhead-title">3. Indikator Telemetri Formula Waktu Nyata</h3>
+            <div class="formula-stack">
+              <div class="formula-card">
+                <div class="formula-head">
+                  <span class="formula-name">Nonstatistik (Gambar 17-2)</span>
+                  <span class="formula-n" id="left-n-nonstat">n = 67</span>
+                </div>
+                <div class="formula-math" id="formula-nonstat-math">n = (BV × CF) / TM = ($5.000.000 × 2) / $150.000</div>
+                <div class="formula-sub" id="formula-nonstat-sub">CF = 2 (Skala Gambar 17-2: CF 1=37%, CF 2=14%, CF 3=5%)</div>
+              </div>
+
+              <div class="formula-card is-mus">
+                <div class="formula-head">
+                  <span class="formula-name">MUS / PPS (Tabel 17-5 &amp; 17-6)</span>
+                  <span class="formula-n" id="left-n-mus">n = 93</span>
+                </div>
+                <div class="formula-math" id="formula-mus-math">n = CF / (TM / BV) = 2,77 / 3,00% | SI = $53.763</div>
+                <div class="formula-sub" id="formula-mus-sub">Rasio EPM/TM = 0,10 → CF Tabel 17-5 = 2,77 (ARIA 10%)</div>
+              </div>
+
+              <div class="formula-card is-var">
+                <div class="formula-head">
+                  <span class="formula-name">Variables — Difference Estimation</span>
+                  <span class="formula-n" id="left-n-var">n = 158</span>
+                </div>
+                <div class="formula-math" id="formula-var-math">n = [(N × SD* × (Z_A + Z_R)) / (TM − EPM)]²</div>
+                <div class="formula-sub" id="formula-var-sub">Z_A = 1,28 · Z_R = 1,645 · CPI terhitung = $77.674</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-folio">
+            <span>BAB 17 · HALAMAN KIRI</span>
+            <span>612</span>
+          </div>
+        </section>
+
+        <!-- SPINE GUTTER -->
+        <div class="book-spine-gutter" aria-hidden="true"></div>
+
+        <!-- HALAMAN KANAN: INTERACTIVE 3D ENGINE & CONTROLS -->
+        <section class="book-page book-page-right" aria-label="Halaman Kanan: Mesin 3D Interaktif dan Pengendali Parameter">
+          <div class="section-head">
+            <p class="section-kicker">Halaman Kanan · Mesin 3D &amp; Telemetri</p>
+            <h2>Arsitektur 3 Pilar Strategi Sampling</h2>
+          </div>
+
+          <div class="preset-strip" role="group" aria-label="Preset Skenario Audit">
+            <span class="preset-label">Skenario Cepat:</span>
+            <button type="button" class="preset-btn is-active" id="preset-arens17_6" onclick="applyPreset('arens17_6')">Tabel 17-6 Arens ($5M)</button>
+            <button type="button" class="preset-btn" id="preset-dilemma" onclick="applyPreset('dilemma')">Dilema Kredit &amp; 2 Arah</button>
+            <button type="button" class="preset-btn" id="preset-stratified" onclick="applyPreset('stratified')">Tabel 17-1 Terstrata ($207k)</button>
+          </div>
+
+          <!-- 3D VIEWPORT -->
+          <div class="three-stage-wrap" id="three-stage-wrap">
+            <div id="three-canvas-host" aria-label="Kanvas 3D Interaktif Tiga Pilar Sampling"></div>
+
+            <div class="hotspot-layer" id="hotspot-layer">
+              <button type="button" class="hotspot-pin is-focused" id="pin-nonstat" onclick="focusPillar('nonstat')">Pilar 1: Nonstatistik</button>
+              <button type="button" class="hotspot-pin" id="pin-mus" onclick="focusPillar('mus')">Pilar 2: MUS (PPS)</button>
+              <button type="button" class="hotspot-pin" id="pin-var" onclick="focusPillar('var')">Pilar 3: Variables</button>
+            </div>
+
+            <div class="stage-hud-top">
+              <span class="hud-pill" id="hud-view-mode">MODE UTUH · SERET UNTUK ORBIT</span>
+              <span class="hud-pill is-rec" id="hud-rec-pill">OPTIMAL: MUS (PPS)</span>
+            </div>
+
+            <div class="stage-hud-bottom">
+              <div class="stage-btn-row">
+                <button type="button" class="stage-btn" id="btn-explode" onclick="toggleExplodedView()" aria-pressed="false">Urai Lapisan (Exploded View)</button>
+                <button type="button" class="stage-btn" onclick="zoomCamera(-1)">Zoom +</button>
+                <button type="button" class="stage-btn" onclick="zoomCamera(1)">Zoom −</button>
+                <button type="button" class="stage-btn" onclick="resetCamera()">Reset Kamera</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D ANATOMY INSPECTOR -->
+          <div class="pillar-inspector" id="pillar-inspector">
+            <div class="inspector-top">
+              <span class="section-kicker" style="margin:0;">Inspeksi Anatomi Pilar 3D</span>
+              <div class="inspector-tabs" role="tablist" aria-label="Pilih Pilar Inspeksi">
+                <button type="button" class="tab-chip" id="tab-nonstat" onclick="focusPillar('nonstat')" role="tab" aria-selected="true">Nonstatistik</button>
+                <button type="button" class="tab-chip" id="tab-mus" onclick="focusPillar('mus')" role="tab" aria-selected="false">MUS (PPS)</button>
+                <button type="button" class="tab-chip" id="tab-var" onclick="focusPillar('var')" role="tab" aria-selected="false">Variables</button>
+              </div>
+            </div>
+            <div class="anatomy-layers" id="anatomy-layers"></div>
+          </div>
+
+          <!-- CONTROLLER PANEL -->
+          <div class="controller-panel">
+            <div class="sliders-grid">
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-bv">Book Value Populasi (BV)</label>
+                  <span class="control-readout" id="readout-bv">$5.000.000</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-bv" min="100000" max="20000000" step="50000" value="5000000" oninput="syncBVFromSlider(this.value)">
+                  <input type="number" id="input-bv" min="100000" max="20000000" step="50000" value="5000000" aria-label="Nilai Numerik Book Value" oninput="syncBVFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-tm">Tolerable Misstatement (TM)</label>
+                  <span class="control-readout" id="readout-tm">$150.000</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-tm" min="10000" max="1000000" step="5000" value="150000" oninput="syncTMFromSlider(this.value)">
+                  <input type="number" id="input-tm" min="10000" max="1000000" step="5000" value="150000" aria-label="Nilai Numerik Tolerable Misstatement" oninput="syncTMFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-epm">Expected Misstatement (EPM)</label>
+                  <span class="control-readout" id="readout-epm">$15.000</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-epm" min="0" max="500000" step="5000" value="15000" oninput="syncEPMFromSlider(this.value)">
+                  <input type="number" id="input-epm" min="0" max="500000" step="5000" value="15000" aria-label="Nilai Numerik Expected Misstatement" oninput="syncEPMFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label id="aria-group-label">Risiko ARIA (Tabel 17-5)</label>
+                  <span class="control-readout" id="readout-aria">10%</span>
+                </div>
+                <div class="aria-group" role="radiogroup" aria-labelledby="aria-group-label">
+                  <button type="button" class="aria-btn" id="aria-5" onclick="setARIA(5)" role="radio" aria-checked="false">5%</button>
+                  <button type="button" class="aria-btn" id="aria-10" onclick="setARIA(10)" role="radio" aria-checked="true">10%</button>
+                  <button type="button" class="aria-btn" id="aria-15" onclick="setARIA(15)" role="radio" aria-checked="false">15%</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Parameters for Variables & Nonstatistical CF -->
+            <div class="advanced-var-row">
+              <div class="control-field">
+                <label for="input-popn">Jumlah Akun Fisik (N)</label>
+                <input type="number" id="input-popn" min="20" max="10000" step="10" value="1200" oninput="updateVarParams()">
+              </div>
+              <div class="control-field">
+                <label for="input-sd">Estimasi SD Salah Saji ($)</label>
+                <input type="number" id="input-sd" min="25" max="5000" step="25" value="450" oninput="updateVarParams()">
+              </div>
+              <div class="control-field">
+                <label for="select-cf-nonstat">CF Nonstatistik (Gbr 17-2)</label>
+                <select id="select-cf-nonstat" onchange="updateNonstatCF(this.value)">
+                  <option value="auto">Otomatis dari ARIA</option>
+                  <option value="3">CF = 3 (Keyakinan 95%)</option>
+                  <option value="2">CF = 2 (Keyakinan 86%)</option>
+                  <option value="1">CF = 1 (Keyakinan 63%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- DYNAMIC OUTPUTS -->
+          <div class="telemetry-strip" aria-live="polite">
+            <div class="figure-card" id="card-out-nonstat">
+              <span class="figure-label">Sampel Nonstatistik</span>
+              <span class="figure-value" id="out-nonstat-n">67</span>
+              <span class="figure-delta" id="out-nonstat-detail">CF 2 · Evaluasi Judgmental</span>
+            </div>
+            <div class="figure-card is-recommended" id="card-out-mus">
+              <span class="figure-label">Sampel MUS (PPS)</span>
+              <span class="figure-value" id="out-mus-n">93</span>
+              <span class="figure-delta" id="out-mus-detail">CF 2,77 · SI $53.763</span>
+            </div>
+            <div class="figure-card" id="card-out-var">
+              <span class="figure-label">Sampel Variables (Diff.)</span>
+              <span class="figure-value" id="out-var-n">158</span>
+              <span class="figure-delta" id="out-var-detail">CPI $77.674 · Z_A 1,28</span>
+            </div>
+          </div>
+
+          <div class="page-folio">
+            <span>BAB 17 · HALAMAN KANAN</span>
+            <span>613</span>
+          </div>
+        </section>
+
+      </div>
+    </article>
+
+    <!-- LEMBAR KERJA INTERAKTIF: MATRIKS SELEKSI STRATEGI -->
+    <section class="worksheet-section" aria-label="Lembar Kerja Interaktif Matriks Seleksi Strategi">
+      <div class="worksheet-header">
+        <div>
+          <p class="section-kicker">Kertas Kerja Audit · Evaluasi Kondisi Populasi</p>
+          <h2 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--headline-size); margin: 0;">Lembar Kerja Matriks Seleksi Strategi Sampling</h2>
+        </div>
+        <button type="button" class="btn-secondary" onclick="exportWorksheetCSV()">Ekspor Kertas Kerja (CSV)</button>
+      </div>
+
+      <div class="condition-switches" role="group" aria-label="Kondisi Karakteristik Populasi">
+        <label class="switch-card">
+          <input type="checkbox" id="cond-credit" onchange="updateConditions()">
+          <span>
+            <span class="switch-title">Ada Saldo Nol / Kredit (Negatif)</span>
+            <span class="switch-desc">Misal uang muka pelanggan atau retur belum dikompensasi.</span>
+          </span>
+        </label>
+        <label class="switch-card">
+          <input type="checkbox" id="cond-completeness" onchange="updateConditions()">
+          <span>
+            <span class="switch-title">Uji Asersi Completeness Utama</span>
+            <span class="switch-desc">Fokus mendeteksi akun atau transaksi yang tidak tercatat.</span>
+          </span>
+        </label>
+        <label class="switch-card">
+          <input type="checkbox" id="cond-twoway" onchange="updateConditions()">
+          <span>
+            <span class="switch-title">Salah Saji Dua Arah Signifikan</span>
+            <span class="switch-desc">Diperkirakan ada overstatement maupun understatement.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="recommendation-banner" id="rec-banner" aria-live="polite">
+        <div class="rec-top">
+          <span class="rec-tag" id="rec-badge">REKOMENDASI SISTEM AUDIT</span>
+          <span class="tabular-num" id="rec-ratio-info">Rasio EPM/TM: 10,0% · TM/BV: 3,00%</span>
+        </div>
+        <h3 class="rec-title" id="rec-headline">Monetary Unit Sampling (MUS) Direkomendasikan</h3>
+        <p id="rec-explanation" style="max-width: 82ch;">Ekspektasi salah saji rendah (≤ 20% dari TM), tidak terdapat saldo kredit/nol dominan, dan tujuan berfokus pada pengujian overstatement saldo tercatat.</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="strategy-table">
+          <thead>
+            <tr>
+              <th>Dimensi Evaluasi (Bab 17)</th>
+              <th id="th-nonstat">Sampling Nonstatistik</th>
+              <th id="th-mus">Monetary Unit Sampling (MUS)</th>
+              <th id="th-var">Variables Sampling (Difference)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Status Kesesuaian Saat Ini</th>
+              <td id="mat-status-nonstat"><span class="status-stamp is-warn">Alternatif Terstrata</span></td>
+              <td id="mat-status-mus"><span class="status-stamp is-ok">Direkomendasikan</span></td>
+              <td id="mat-status-var"><span class="status-stamp is-warn">Lebih Berat</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Ukuran Sampel Terhitung (n)</th>
+              <td class="tabular-num" id="mat-n-nonstat">67 item fisik</td>
+              <td class="tabular-num" id="mat-n-mus">93 unit $1 (SI = $53.763)</td>
+              <td class="tabular-num" id="mat-n-var">158 akun fisik (CPI = $77.674)</td>
+            </tr>
+            <tr>
+              <th scope="row">Unit Sampling &amp; Seleksi</th>
+              <td>Unit fisik (nomor akun/faktur); seleksi acak atau terstrata per kelas nilai.</td>
+              <td>Setiap <strong>$1</strong> saldo tercatat; seleksi otomatis proporsional nilai (PPS).</td>
+              <td>Unit fisik akun; seleksi acak sederhana atau terstrata berbasis distribusi normal.</td>
+            </tr>
+            <tr>
+              <th scope="row">Saldo Nol &amp; Negatif (Kredit)</th>
+              <td id="mat-credit-nonstat">Ditangani dengan memisahkan ke stratum khusus atau audit 100%.</td>
+              <td id="mat-credit-mus"><strong>Batasan Kritis:</strong> Tidak dapat dipilih lewat PPS; wajib dikeluarkan dari populasi MUS.</td>
+              <td id="mat-credit-var"><strong>Keunggulan Utama:</strong> Langsung terakomodasi tanpa perubahan desain khusus.</td>
+            </tr>
+            <tr>
+              <th scope="row">Arah Salah Saji &amp; Completeness</th>
+              <td>Mendeteksi overstatement &amp; understatement; completeness perlu sumber di luar saldo tercatat.</td>
+              <td id="mat-comp-mus">Fokus pada <strong>overstatement</strong>; tidak memadai untuk menguji asersi <em>completeness</em>.</td>
+              <td>Mengukur salah saji <strong>dua arah</strong> sekaligus; valid untuk akun berfrekuensi salah saji tinggi.</td>
+            </tr>
+            <tr>
+              <th scope="row">Evaluasi Risiko Sampling</th>
+              <td><em>Judgmental</em> membandingkan estimasi titik salah saji terhadap TM (TM − Ê).</td>
+              <td><em>Upper Misstatement Bound</em> (proyeksi + presisi dasar + inkremental).</td>
+              <td>Interval keyakinan dua sisi (Point Estimate ± CPI dibandingkan terhadap ±TM).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="source-footer">
+        <span>Sumber Teoretis: Arens, A. A., Elder, R. J., Beasley, M. S., &amp; Hogan, C. E. (2023). <em>Auditing and Assurance Services: An Integrated Approach</em>, 18th Ed., Bab 17 (hlm. 609–637).</span>
+        <span>Referensi Tabel: Gambar 17-2, Tabel 17-1, Tabel 17-5, &amp; Tabel 17-6.</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. DATA & KONSTANTA REFERENSI (ARENS BAB 17)
+       ========================================================================= */
+    const TABLE_17_5 = {
+      5: [
+        [0.00, 3.00], [0.05, 3.31], [0.10, 3.68], [0.15, 4.11],
+        [0.20, 4.63], [0.25, 5.24], [0.30, 6.00], [0.35, 6.92],
+        [0.40, 8.09], [0.45, 9.59], [0.50, 11.54], [0.55, 14.18], [0.60, 17.85]
+      ],
+      10: [
+        [0.00, 2.31], [0.05, 2.52], [0.10, 2.77], [0.15, 3.07],
+        [0.20, 3.41], [0.25, 3.83], [0.30, 4.33], [0.35, 4.95],
+        [0.40, 5.72], [0.45, 6.71], [0.50, 7.99], [0.55, 9.70], [0.60, 12.07]
+      ],
+      15: [
+        [0.00, 1.90], [0.05, 2.06], [0.10, 2.25], [0.15, 2.47],
+        [0.20, 2.73], [0.25, 3.04], [0.30, 3.41], [0.35, 3.86],
+        [0.40, 4.42], [0.45, 5.13], [0.50, 6.04], [0.55, 7.26], [0.60, 8.93]
+      ]
+    };
+
+    const ZA_MAP = { 5: 1.645, 10: 1.28, 15: 1.04 };
+    const ZR_DEFAULT = 1.645; // ARIR 10% standar pengajaran Bab 17
+
+    const ANATOMY_DATA = {
+      nonstat: {
+        title: `Pilar 1: Sampling Nonstatistik`,
+        layers: [
+          { label: `Lapisan 1 · Unit Sampling`, text: `Unit fisik berupa nomor akun pelanggan, nomor faktur, atau item persediaan (Tabel 17-1).` },
+          { label: `Lapisan 2 · Stratifikasi`, text: `Populasi dibagi ke dalam strata nilai (misal >$15k, $5k–$15k, <$5k) serta stratum khusus saldo kredit/nol.` },
+          { label: `Lapisan 3 · Faktor Risiko (CF)`, text: `Menggunakan Confidence Factor diskrit 1 (ARIA 37%), 2 (ARIA 14%), atau 3 (ARIA 5%) pada Gambar 17-2.` },
+          { label: `Lapisan 4 · Evaluasi Saldo`, text: `Risiko sampling tidak diukur secara matematis; auditor menilai kecukupan cadangan (TM − Ê) secara judgmental.` }
+        ]
+      },
+      mus: {
+        title: `Pilar 2: Monetary Unit Sampling (MUS / PPS)`,
+        layers: [
+          { label: `Lapisan 1 · Unit $1 Individu`, text: `Setiap $1 tercatat adalah unit sampling. Akun $5.000 berpeluang 10× lebih besar dibanding akun $500.` },
+          { label: `Lapisan 2 · Sampling Interval (SI)`, text: `Seleksi sistematis memakai interval SI = BV ÷ n. Item yang melampaui SI pasti terpilih 100%.` },
+          { label: `Lapisan 3 · Tabel 17-5 (CF)`, text: `Faktor keyakinan (CF) bergantung pada ARIA dan rasio EPM/TM; melonjak tajam bila EPM/TM > 0,40.` },
+          { label: `Lapisan 4 · Batasan Audit`, text: `Tidak menguji asersi completeness dan tidak dapat memilih saldo nol/negatif tanpa prosedur terpisah.` }
+        ]
+      },
+      var: {
+        title: `Pilar 3: Variables Sampling (Difference Est.)`,
+        layers: [
+          { label: `Lapisan 1 · Saldo Dua Arah`, text: `Unit fisik menerima saldo nol, kredit (negatif), serta salah saji overstatement dan understatement.` },
+          { label: `Lapisan 2 · Variabilitas (SD*)`, text: `Ukuran sampel dipengaruhi simpangan baku estimasi salah saji (SD*) dan jumlah akun fisik (N).` },
+          { label: `Lapisan 3 · Koefisien Z_A & Z_R`, text: `Mengendalikan dua risiko sekaligus: risiko akseptansi keliru (Z_A) dan penolakan keliru (Z_R).` },
+          { label: `Lapisan 4 · Computed Precision (CPI)`, text: `Menghasilkan rentang batas keyakinan simetris (Point Estimate ± CPI) untuk dibandingkan dengan ±TM.` }
+        ]
+      }
+    };
+
+    const PRESETS = {
+      arens17_6: {
+        bv: 5000000, tm: 150000, epm: 15000, aria: 10,
+        popN: 1200, sdEst: 450, cfNonstat: `auto`,
+        hasCredit: false, testCompleteness: false, twoWay: false
+      },
+      dilemma: {
+        bv: 5000000, tm: 150000, epm: 75000, aria: 10,
+        popN: 1200, sdEst: 520, cfNonstat: `auto`,
+        hasCredit: true, testCompleteness: false, twoWay: true
+      },
+      stratified: {
+        bv: 207295, tm: 15000, epm: 2000, aria: 5,
+        popN: 40, sdEst: 350, cfNonstat: `3`,
+        hasCredit: false, testCompleteness: false, twoWay: false
+      }
+    };
+
+    /* =========================================================================
+       2. STATE APLIKASI & PERSISTENSI
+       ========================================================================= */
+    const appState = {
+      paperTheme: `cream`,
+      audioEnabled: true,
+      teacherMode: false,
+      explodedView: false,
+      focusedPillar: `mus`,
+      activePreset: `arens17_6`,
+      prediction: null,
+      revealed: false,
+      bv: 5000000,
+      tm: 150000,
+      epm: 15000,
+      aria: 10,
+      popN: 1200,
+      sdEst: 450,
+      cfNonstat: `auto`,
+      hasCredit: false,
+      testCompleteness: false,
+      twoWay: false
+    };
+
+    let audioCtx = null;
+    function playPaperSound(kind) {
+      if (!appState.audioEnabled) return;
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (kind === `flip`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        } else {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.04);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        }
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (_) {
+        // Abaikan jika browser menunda audio sebelum interaksi penuh
+      }
+    }
+
+    let saveTimer = null;
+    function persistState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+            await window.notebookAppApi.setAppState({ ...appState });
+          }
+        } catch (_) {}
+      }, 150);
+    }
+
+    /* =========================================================================
+       3. ENGINE MATEMATIKA AUDIT (BAB 17 ARENS)
+       ========================================================================= */
+    function formatUSD(val) {
+      const rounded = Math.round(Number(val) || 0);
+      return `$` + rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, `.`);
+    }
+
+    function formatNumID(val, dec = 2) {
+      return Number(val).toFixed(dec).replace(`.`, `,`);
+    }
+
+    function lookupTable175(aria, ratio) {
+      const rows = TABLE_17_5[aria] || TABLE_17_5[10];
+      const clampedRatio = Math.max(0, Math.min(0.60, ratio));
+      for (let i = 0; i < rows.length - 1; i++) {
+        const [r0, cf0] = rows[i];
+        const [r1, cf1] = rows[i + 1];
+        if (clampedRatio >= r0 && clampedRatio <= r1) {
+          const t = (clampedRatio - r0) / (r1 - r0);
+          return cf0 + t * (cf1 - cf0);
+        }
+      }
+      return rows[rows.length - 1][1];
+    }
+
+    function computeAuditMetrics() {
+      const bv = Math.max(10000, Number(appState.bv) || 5000000);
+      const tm = Math.max(1000, Math.min(bv * 0.9, Number(appState.tm) || 150000));
+      const epm = Math.max(0, Number(appState.epm) || 0);
+      const aria = [5, 10, 15].includes(Number(appState.aria)) ? Number(appState.aria) : 10;
+      const popN = Math.max(20, Number(appState.popN) || 1200);
+      const sdEst = Math.max(25, Number(appState.sdEst) || 450);
+
+      // 1. Nonstatistik (Gambar 17-2: CF = 1, 2, 3)
+      let cfNonstat = 2;
+      if (appState.cfNonstat === `auto`) {
+        cfNonstat = aria === 5 ? 3 : 2;
+      } else {
+        cfNonstat = Number(appState.cfNonstat) || 2;
+      }
+      const nNonstat = Math.ceil((bv * cfNonstat) / tm);
+
+      // 2. MUS (Tabel 17-5 & 17-6)
+      const tmPct = tm / bv;
+      const ratioEpmTm = epm / tm;
+      const musOverLimit = ratioEpmTm > 0.60;
+      const cfMUS = lookupTable175(aria, ratioEpmTm);
+      const nMUS = Math.ceil(cfMUS / tmPct);
+      const siMUS = nMUS > 0 ? Math.round(bv / nMUS) : bv;
+
+      // 3. Variables Sampling — Difference Estimation
+      const zA = ZA_MAP[aria] || 1.28;
+      const zR = ZR_DEFAULT;
+      const netTol = tm - epm;
+      let varInvalid = netTol <= 0;
+      let nVarRaw = 0;
+      let nVar = popN;
+      let cpi = 0;
+
+      if (!varInvalid) {
+        nVarRaw = Math.pow((popN * sdEst * (zA + zR)) / netTol, 2);
+        nVar = Math.min(popN, Math.max(30, Math.ceil(nVarRaw)));
+        const fpc = Math.sqrt(Math.max(0, (popN - nVar) / popN));
+        cpi = popN * zA * (sdEst / Math.sqrt(nVar)) * fpc;
+      }
+
+      // 4. Penentuan Rekomendasi Strategi Optimal
+      let recommended = `mus`;
+      let recTitle = `Monetary Unit Sampling (MUS / PPS) Direkomendasikan`;
+      let recReason = `Ekspektasi salah saji rendah (${formatNumID(ratioEpmTm * 100, 1)}% dari TM), tidak ada saldo kredit/nol dominan, dan berfokus pada pengujian overstatement.`;
+
+      if (appState.hasCredit || appState.testCompleteness || appState.twoWay || ratioEpmTm > 0.35 || varInvalid) {
+        if (popN <= 100 && !appState.twoWay && !appState.hasCredit) {
+          recommended = `nonstat`;
+          recTitle = `Sampling Nonstatistik Terstrata Direkomendasikan`;
+          recReason = `Ukuran populasi kecil (N = ${popN} akun) sehingga stratifikasi fisik per kelas nilai lebih efisien dibanding desain probabilistik penuh.`;
+        } else if (appState.hasCredit || appState.twoWay || ratioEpmTm > 0.35) {
+          recommended = `var`;
+          recTitle = `Variables Sampling (Difference Estimation) Direkomendasikan`;
+          recReason = `Populasi memuat kondisi kritis bagi MUS (saldo nol/kredit, salah saji dua arah, atau rasio EPM/TM di atas 35%). Variables Sampling menangani saldo negatif dan dua arah secara sahih.`;
+        } else if (appState.testCompleteness) {
+          recommended = `nonstat`;
+          recTitle = `Nonstatistik (dari Sumber Eksternal) atau Variables Sampling`;
+          recReason = `MUS tidak memadai untuk menguji asersi completeness karena item yang belum tercatat bernilai $0 dan tidak pernah terpilih. Gunakan populasi dokumen pengiriman atau Variables.`;
+        }
+      } else if (popN <= 100) {
+        recommended = `nonstat`;
+        recTitle = `Sampling Nonstatistik Terstrata Direkomendasikan`;
+        recReason = `Populasi hanya terdiri dari ${popN} akun fisik (seperti Tabel 17-1 Arens); pembagian strata nilai dengan CF ${cfNonstat} sangat praktis dan hemat biaya.`;
+      }
+
+      return {
+        bv, tm, epm, aria, popN, sdEst,
+        cfNonstat, nNonstat,
+        tmPct, ratioEpmTm, musOverLimit, cfMUS, nMUS, siMUS,
+        zA, zR, netTol, varInvalid, nVarRaw, nVar, cpi,
+        recommended, recTitle, recReason
+      };
+    }
+
+    /* =========================================================================
+       4. PEMBARUAN ANTARMUKA (DOM)
+       ========================================================================= */
+    function renderAllUI() {
+      const m = computeAuditMetrics();
+
+      // Readouts & Sliders
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+
+      setVal(`slider-bv`, m.bv);
+      setVal(`input-bv`, m.bv);
+      setTxt(`readout-bv`, formatUSD(m.bv));
+
+      setVal(`slider-tm`, m.tm);
+      setVal(`input-tm`, m.tm);
+      setTxt(`readout-tm`, formatUSD(m.tm));
+
+      setVal(`slider-epm`, m.epm);
+      setVal(`input-epm`, m.epm);
+      setTxt(`readout-epm`, formatUSD(m.epm));
+
+      setVal(`input-popn`, m.popN);
+      setVal(`input-sd`, m.sdEst);
+      setVal(`select-cf-nonstat`, appState.cfNonstat);
+      setTxt(`readout-aria`, `${m.aria}%`);
+
+      [5, 10, 15].forEach(val => {
+        const btn = document.getElementById(`aria-${val}`);
+        if (btn) btn.setAttribute(`aria-checked`, String(m.aria === val));
+      });
+
+      const chkCredit = document.getElementById(`cond-credit`);
+      if (chkCredit) chkCredit.checked = appState.hasCredit;
+      const chkComp = document.getElementById(`cond-completeness`);
+      if (chkComp) chkComp.checked = appState.testCompleteness;
+      const chkTwoWay = document.getElementById(`cond-twoway`);
+      if (chkTwoWay) chkTwoWay.checked = appState.twoWay;
+
+      // Left page formulas
+      setTxt(`left-n-nonstat`, `n = ${m.nNonstat}`);
+      setTxt(`formula-nonstat-math`, `n = (${formatUSD(m.bv)} × ${m.cfNonstat}) / ${formatUSD(m.tm)} = ${m.nNonstat}`);
+      setTxt(`formula-nonstat-sub`, `CF = ${m.cfNonstat} (Gambar 17-2) · Evaluasi residual: TM − Ê`);
+
+      const musTag = m.musOverLimit ? `n ≥ ${m.nMUS} (!)` : `n = ${m.nMUS}`;
+      setTxt(`left-n-mus`, musTag);
+      setTxt(`formula-mus-math`, `n = ${formatNumID(m.cfMUS, 2)} / ${formatNumID(m.tmPct * 100, 2)}% = ${m.nMUS} | SI = ${formatUSD(m.siMUS)}`);
+      setTxt(`formula-mus-sub`, m.musOverLimit
+        ? `Rasio EPM/TM = ${formatNumID(m.ratioEpmTm, 2)} (> 0,60 batas Tabel 17-5 — tidak efisien!)`
+        : `Rasio EPM/TM = ${formatNumID(m.ratioEpmTm, 2)} → CF Tabel 17-5 = ${formatNumID(m.cfMUS, 2)} (ARIA ${m.aria}%)`);
+
+      setTxt(`left-n-var`, m.varInvalid ? `TM ≤ EPM` : `n = ${m.nVar}`);
+      setTxt(`formula-var-math`, m.varInvalid
+        ? `TM (${formatUSD(m.tm)}) ≤ EPM (${formatUSD(m.epm)}) → Penyebut ≤ 0 (Audit 100% / Tolak)`
+        : `n = [(${m.popN} × $${m.sdEst} × (${formatNumID(m.zA, 2)} + ${formatNumID(m.zR, 2)})) / ${formatUSD(m.netTol)}]²`);
+      setTxt(`formula-var-sub`, m.varInvalid
+        ? `EPM melampaui TM sehingga batas presisi tidak mencukupi.`
+        : `Z_A = ${formatNumID(m.zA, 2)} · Z_R = ${formatNumID(m.zR, 2)} · CPI = ${formatUSD(m.cpi)}`);
+
+      // Right page telemetry cards
+      setTxt(`out-nonstat-n`, `${m.nNonstat}`);
+      setTxt(`out-nonstat-detail`, `CF ${m.cfNonstat} · Unit Fisik`);
+
+      setTxt(`out-mus-n`, m.musOverLimit ? `≥ ${m.nMUS}` : `${m.nMUS}`);
+      setTxt(`out-mus-detail`, `CF ${formatNumID(m.cfMUS, 2)} · SI ${formatUSD(m.siMUS)}`);
+
+      setTxt(`out-var-n`, m.varInvalid ? `N/A` : `${m.nVar}`);
+      setTxt(`out-var-detail`, m.varInvalid ? `EPM ≥ TM` : `CPI ${formatUSD(m.cpi)}`);
+
+      const mapCard = { nonstat: `card-out-nonstat`, mus: `card-out-mus`, var: `card-out-var` };
+      Object.keys(mapCard).forEach(k => {
+        const card = document.getElementById(mapCard[k]);
+        if (card) card.classList.toggle(`is-recommended`, m.recommended === k);
+      });
+
+      const recLabels = {
+        nonstat: `OPTIMAL: NONSTATISTIK`,
+        mus: `OPTIMAL: MUS (PPS)`,
+        var: `OPTIMAL: VARIABLES`
+      };
+      setTxt(`hud-rec-pill`, recLabels[m.recommended] || `OPTIMAL: MUS`);
+
+      // Hotspot pins recommended star
+      [`nonstat`, `mus`, `var`].forEach(k => {
+        const pin = document.getElementById(`pin-${k}`);
+        if (pin) {
+          pin.classList.toggle(`is-recommended`, m.recommended === k);
+          pin.classList.toggle(`is-focused`, appState.focusedPillar === k);
+        }
+        const tab = document.getElementById(`tab-${k}`);
+        if (tab) tab.setAttribute(`aria-selected`, String(appState.focusedPillar === k));
+      });
+
+      // Anatomy inspector
+      renderAnatomyInspector();
+
+      // Matrix Worksheet
+      renderMatrixWorksheet(m);
+
+      // Update 3D Scene Geometry targets
+      updateThreeTargets(m);
+    }
+
+    function renderAnatomyInspector() {
+      const container = document.getElementById(`anatomy-layers`);
+      if (!container) return;
+      const data = ANATOMY_DATA[appState.focusedPillar] || ANATOMY_DATA.mus;
+      container.innerHTML = data.layers.map(layer => `
+        <div class="layer-box">
+          <div class="layer-box-label">${layer.label}</div>
+          <div class="layer-box-text">${layer.text}</div>
+        </div>
+      `).join(``);
+    }
+
+    function renderMatrixWorksheet(m) {
+      const setHTML = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      setTxt(`rec-ratio-info`, `Rasio EPM/TM: ${formatNumID(m.ratioEpmTm * 100, 1)}% · TM/BV: ${formatNumID(m.tmPct * 100, 2)}%`);
+      setTxt(`rec-headline`, m.recTitle);
+      setTxt(`rec-explanation`, m.recReason);
+
+      setTxt(`mat-n-nonstat`, `${m.nNonstat} item fisik (CF = ${m.cfNonstat})`);
+      setTxt(`mat-n-mus`, `${m.musOverLimit ? `≥ ` : ``}${m.nMUS} unit $1 (SI = ${formatUSD(m.siMUS)})`);
+      setTxt(`mat-n-var`, m.varInvalid ? `Tidak terdefinisi (TM ≤ EPM)` : `${m.nVar} akun fisik (CPI = ${formatUSD(m.cpi)})`);
+
+      // Status stamps
+      const nonstatStatus = m.recommended === `nonstat`
+        ? `<span class="status-stamp is-ok">Direkomendasikan</span>`
+        : `<span class="status-stamp is-warn">Alternatif Judgmental</span>`;
+
+      let musStatus = `<span class="status-stamp is-ok">Direkomendasikan</span>`;
+      if (appState.hasCredit || appState.testCompleteness || m.musOverLimit || appState.twoWay) {
+        musStatus = `<span class="status-stamp is-bad">Tidak Disarankan</span>`;
+      } else if (m.recommended !== `mus`) {
+        musStatus = `<span class="status-stamp is-warn">Kurang Efisien</span>`;
+      }
+
+      let varStatus = `<span class="status-stamp is-warn">Biaya Sampel Tinggi</span>`;
+      if (m.varInvalid) {
+        varStatus = `<span class="status-stamp is-bad">Perlu Audit 100%</span>`;
+      } else if (m.recommended === `var`) {
+        varStatus = `<span class="status-stamp is-ok">Direkomendasikan</span>`;
+      } else if (appState.hasCredit || appState.twoWay) {
+        varStatus = `<span class="status-stamp is-ok">Sesuai Kondisi</span>`;
+      }
+
+      setHTML(`mat-status-nonstat`, nonstatStatus);
+      setHTML(`mat-status-mus`, musStatus);
+      setHTML(`mat-status-var`, varStatus);
+
+      // Highlight best column headers/cells
+      [`nonstat`, `mus`, `var`].forEach(k => {
+        const isBest = m.recommended === k;
+        const th = document.getElementById(`th-${k}`);
+        if (th) th.classList.toggle(`is-col-best`, isBest);
+        const tdS = document.getElementById(`mat-status-${k}`);
+        if (tdS) tdS.classList.toggle(`is-col-best`, isBest);
+        const tdN = document.getElementById(`mat-n-${k}`);
+        if (tdN) tdN.classList.toggle(`is-col-best`, isBest);
+      });
+    }
+
+    /* =========================================================================
+       5. INTERAKSI PENGGUNA (HOISTED FUNCTIONS)
+       ========================================================================= */
+    function setPaperTheme(theme) {
+      appState.paperTheme = theme;
+      document.body.setAttribute(`data-paper-theme`, theme);
+      [`cream`, `sepia`, `night`].forEach(t => {
+        const btn = document.getElementById(`theme-${t}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(t === theme));
+      });
+      playPaperSound(`flip`);
+      syncThreeColors();
+      persistState();
+    }
+
+    function toggleAudio() {
+      appState.audioEnabled = !appState.audioEnabled;
+      const btn = document.getElementById(`btn-audio`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, String(appState.audioEnabled));
+        btn.textContent = appState.audioEnabled ? `Audio Kertas: ON` : `Audio Kertas: OFF`;
+      }
+      if (appState.audioEnabled) playPaperSound(`click`);
+      persistState();
+    }
+
+    function toggleTeacherMode() {
+      appState.teacherMode = !appState.teacherMode;
+      document.body.classList.toggle(`teacher-mode`, appState.teacherMode);
+      const btn = document.getElementById(`btn-teacher`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(appState.teacherMode));
+      playPaperSound(`flip`);
+      handleStageResize();
+      persistState();
+    }
+
+    function selectPrediction(choice) {
+      appState.prediction = choice;
+      [`mus`, `var`, `nonstat`].forEach(k => {
+        const opt = document.getElementById(`opt-${k}`);
+        if (opt) opt.setAttribute(`aria-checked`, String(k === choice));
+      });
+      const btnRev = document.getElementById(`btn-reveal`);
+      if (btnRev) btnRev.disabled = false;
+      const hint = document.getElementById(`predict-hint`);
+      if (hint) hint.textContent = `Hipotesis dipilih (${choice.toUpperCase()}). Klik tombol untuk menyingkap pembuktian.`;
+      playPaperSound(`click`);
+      persistState();
+    }
+
+    function revealProof() {
+      if (!appState.prediction) return;
+      appState.revealed = true;
+      const panel = document.getElementById(`reveal-panel`);
+      const verdict = document.getElementById(`reveal-verdict`);
+      const badge = document.getElementById(`predict-status-badge`);
+      if (panel) panel.hidden = false;
+      if (badge) badge.textContent = `Terbuka · Terverifikasi`;
+      if (verdict) {
+        if (appState.prediction === `var`) {
+          verdict.className = `reveal-verdict is-correct`;
+          verdict.textContent = `Tebakan Anda Tepat (Opsi B: Variables Sampling).`;
+        } else {
+          verdict.className = `reveal-verdict is-review`;
+          verdict.textContent = `Perlu Revisi Konseptual: Untuk saldo kredit & salah saji dua arah, Variables Sampling (Opsi B) lebih tepat.`;
+        }
+      }
+      // Sinkronkan juga ke kondisi dilema agar mahasiswa langsung melihat efek di 3D
+      applyPreset(`dilemma`, true);
+      focusPillar(`var`);
+      playPaperSound(`flip`);
+      persistState();
+    }
+
+    function resetPredictFlap(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Reset Poling`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Ulang Poling Tebakan`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulang Poling Tebakan`;
+      }
+      appState.prediction = null;
+      appState.revealed = false;
+      [`mus`, `var`, `nonstat`].forEach(k => {
+        const opt = document.getElementById(`opt-${k}`);
+        if (opt) opt.setAttribute(`aria-checked`, `false`);
+      });
+      const btnRev = document.getElementById(`btn-reveal`);
+      if (btnRev) btnRev.disabled = true;
+      const panel = document.getElementById(`reveal-panel`);
+      if (panel) panel.hidden = true;
+      const badge = document.getElementById(`predict-status-badge`);
+      if (badge) badge.textContent = `Menunggu Prediksi`;
+      const hint = document.getElementById(`predict-hint`);
+      if (hint) hint.textContent = `Pilih salah satu opsi di atas untuk membuka kunci pembuktian ilmiah.`;
+      playPaperSound(`flip`);
+      persistState();
+    }
+
+    function applyPreset(key, silent = false) {
+      const p = PRESETS[key];
+      if (!p) return;
+      appState.activePreset = key;
+      appState.bv = p.bv;
+      appState.tm = p.tm;
+      appState.epm = p.epm;
+      appState.aria = p.aria;
+      appState.popN = p.popN;
+      appState.sdEst = p.sdEst;
+      appState.cfNonstat = p.cfNonstat;
+      appState.hasCredit = p.hasCredit;
+      appState.testCompleteness = p.testCompleteness;
+      appState.twoWay = p.twoWay;
+
+      Object.keys(PRESETS).forEach(k => {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+
+      if (!silent) playPaperSound(`flip`);
+      renderAllUI();
+      persistState();
+    }
+
+    function clearActivePresetTag() {
+      appState.activePreset = `custom`;
+      Object.keys(PRESETS).forEach(k => {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.classList.remove(`is-active`);
+      });
+    }
+
+    /* Dedicated dual-input slider/number handlers (no snap-back) */
+    function syncBVFromSlider(val) {
+      appState.bv = Math.max(100000, Number(val) || 100000);
+      const numEl = document.getElementById(`input-bv`);
+      if (numEl) numEl.value = appState.bv;
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+    function syncBVFromNumber(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 10000) return;
+      appState.bv = Math.min(20000000, Math.max(100000, n));
+      const slEl = document.getElementById(`slider-bv`);
+      if (slEl) slEl.value = appState.bv;
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+
+    function syncTMFromSlider(val) {
+      appState.tm = Math.max(10000, Number(val) || 10000);
+      const numEl = document.getElementById(`input-tm`);
+      if (numEl) numEl.value = appState.tm;
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+    function syncTMFromNumber(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 1000) return;
+      appState.tm = Math.min(1000000, Math.max(10000, n));
+      const slEl = document.getElementById(`slider-tm`);
+      if (slEl) slEl.value = appState.tm;
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+
+    function syncEPMFromSlider(val) {
+      appState.epm = Math.max(0, Number(val) || 0);
+      const numEl = document.getElementById(`input-epm`);
+      if (numEl) numEl.value = appState.epm;
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+    function syncEPMFromNumber(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 0) return;
+      appState.epm = Math.min(500000, Math.max(0, n));
+      const slEl = document.getElementById(`slider-epm`);
+      if (slEl) slEl.value = appState.epm;
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+
+    function setARIA(val) {
+      appState.aria = Number(val);
+      clearActivePresetTag();
+      playPaperSound(`click`);
+      renderAllUI();
+      persistState();
+    }
+
+    function updateVarParams() {
+      const popEl = document.getElementById(`input-popn`);
+      const sdEl = document.getElementById(`input-sd`);
+      if (popEl) appState.popN = Math.max(20, Number(popEl.value) || 20);
+      if (sdEl) appState.sdEst = Math.max(25, Number(sdEl.value) || 25);
+      clearActivePresetTag();
+      renderAllUI();
+      persistState();
+    }
+
+    function updateNonstatCF(val) {
+      appState.cfNonstat = val;
+      clearActivePresetTag();
+      playPaperSound(`click`);
+      renderAllUI();
+      persistState();
+    }
+
+    function updateConditions() {
+      const c1 = document.getElementById(`cond-credit`);
+      const c2 = document.getElementById(`cond-completeness`);
+      const c3 = document.getElementById(`cond-twoway`);
+      appState.hasCredit = Boolean(c1 && c1.checked);
+      appState.testCompleteness = Boolean(c2 && c2.checked);
+      appState.twoWay = Boolean(c3 && c3.checked);
+      clearActivePresetTag();
+      playPaperSound(`click`);
+      renderAllUI();
+      persistState();
+    }
+
+    function focusPillar(pillarKey) {
+      appState.focusedPillar = pillarKey;
+      const targetX = pillarKey === `nonstat` ? -2.35 : (pillarKey === `mus` ? 0 : 2.35);
+      threeCamState.targetLookX = targetX;
+      threeCamState.targetTheta = pillarKey === `nonstat` ? -0.35 : (pillarKey === `var` ? 0.35 : 0.12);
+      playPaperSound(`click`);
+      renderAllUI();
+      persistState();
+    }
+
+    function toggleExplodedView() {
+      appState.explodedView = !appState.explodedView;
+      const btn = document.getElementById(`btn-explode`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(appState.explodedView));
+      const hud = document.getElementById(`hud-view-mode`);
+      if (hud) hud.textContent = appState.explodedView
+        ? `DEKOMPOSISI SPASIAL AKTIF · KLIK PILAR`
+        : `MODE UTUH · SERET UNTUK ORBIT`;
+      playPaperSound(`flip`);
+      persistState();
+    }
+
+    function zoomCamera(delta) {
+      threeCamState.targetRadius = Math.max(5.2, Math.min(12.5, threeCamState.targetRadius + delta * 1.1));
+      playPaperSound(`click`);
+    }
+
+    function resetCamera() {
+      threeCamState.targetTheta = 0.22;
+      threeCamState.targetPhi = 0.48;
+      threeCamState.targetRadius = 8.4;
+      threeCamState.targetLookX = 0;
+      playPaperSound(`click`);
+    }
+
+    function exportWorksheetCSV() {
+      const m = computeAuditMetrics();
+      const lines = [
+        `"Kertas Kerja Audit - Fase 02 Seleksi Strategi Sampling (Bab 17 Arens)"`,
+        `"Parameter","Nilai"`,
+        `"Book Value Populasi (BV)","${m.bv}"`,
+        `"Tolerable Misstatement (TM)","${m.tm}"`,
+        `"Expected Misstatement (EPM)","${m.epm}"`,
+        `"ARIA (%)","${m.aria}%"`,
+        `"Jumlah Akun Fisik (N)","${m.popN}"`,
+        `"Estimasi Simpangan Baku (SD*)","${m.sdEst}"`,
+        `"Rekomendasi Strategi","${m.recTitle}"`,
+        `""`,
+        `"Metode","Ukuran Sampel (n)","Detail Teknis"`,
+        `"Nonstatistik","${m.nNonstat}","CF = ${m.cfNonstat} (Gambar 17-2)"`,
+        `"MUS / PPS","${m.nMUS}","CF = ${m.cfMUS.toFixed(2)}; Sampling Interval = ${m.siMUS}"`,
+        `"Variables (Difference)","${m.varInvalid ? 'TM <= EPM' : m.nVar}","CPI = ${Math.round(m.cpi)}; Z_A = ${m.zA}"`
+      ];
+      const csvString = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvString,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `kertas-kerja-seleksi-sampling-bab17.csv`
+        });
+      }
+    }
+
+    /* =========================================================================
+       6. ENGINE 3D POP-UP (THREE.JS WEBGL)
+       ========================================================================= */
+    let threeScene, threeCamera, threeRenderer;
+    let threeAnimId = null;
+    let threeInitialized = false;
+    let pageMesh, deskGridMesh, recRingMesh;
+    let pillarGroups = {};
+    let pillarParts = { nonstat: [], mus: [], var: [] };
+    let musSIRing, varCPIGuides = [];
+    let targetHeights = { nonstat: 1.8, mus: 2.3, var: 2.9 };
+    let currentHeights = { nonstat: 1.8, mus: 2.3, var: 2.9 };
+    let currentExplode = 0;
+
+    const threeCamState = {
+      theta: 0.22, targetTheta: 0.22,
+      phi: 0.48, targetPhi: 0.48,
+      radius: 8.4, targetRadius: 8.4,
+      lookX: 0, targetLookX: 0,
+      dragging: false, lastX: 0, lastY: 0, movedDist: 0
+    };
+
+    function getCSSVar(name, fallback) {
+      const val = getComputedStyle(document.body).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function syncThreeColors() {
+      if (!threeInitialized) return;
+      const bgHex = getCSSVar(`--stage-bg`, `#f3eee1`);
+      const pageHex = getCSSVar(`--surface-container-low`, `#fffdf8`);
+      const navyHex = getCSSVar(`--data-1`, `#14213d`);
+      const brassHex = getCSSVar(`--data-2`, `#8a6a35`);
+      const greenHex = getCSSVar(`--data-3`, `#2d5a4a`);
+      const goldHex = getCSSVar(`--outline`, `#b08d57`);
+
+      threeScene.background = new THREE.Color(bgHex);
+      if (pageMesh) pageMesh.material.color.set(pageHex);
+      if (recRingMesh) recRingMesh.material.color.set(goldHex);
+
+      pillarParts.nonstat.forEach((m, idx) => {
+        if (m.material) m.material.color.set(idx === 3 ? goldHex : navyHex);
+      });
+      pillarParts.mus.forEach((m, idx) => {
+        if (m.material) m.material.color.set(idx === 3 ? navyHex : brassHex);
+      });
+      pillarParts.var.forEach((m, idx) => {
+        if (m.material) m.material.color.set(idx === 3 ? goldHex : greenHex);
+      });
+    }
+
+    function updateThreeTargets(m) {
+      const maxN = Math.max(m.nNonstat, m.nMUS, m.varInvalid ? 300 : m.nVar, 100);
+      const scaleH = (n) => Math.max(0.9, Math.min(3.5, 0.75 + (n / maxN) * 2.55));
+      targetHeights.nonstat = scaleH(m.nNonstat);
+      targetHeights.mus = scaleH(m.nMUS);
+      targetHeights.var = m.varInvalid ? 3.5 : scaleH(m.nVar);
+
+      if (recRingMesh) {
+        const recX = m.recommended === `nonstat` ? -2.35 : (m.recommended === `mus` ? 0 : 2.35);
+        recRingMesh.userData.targetX = recX;
+      }
+
+      if (musSIRing && musSIRing.material) {
+        const musBlocked = appState.hasCredit || appState.testCompleteness || appState.twoWay || m.musOverLimit;
+        musSIRing.material.color.set(getCSSVar(musBlocked ? `--error` : `--data-1`, `#14213d`));
+      }
+
+      if (pillarParts.var && pillarParts.var[3]) {
+        const cpiRatio = m.varInvalid ? 1.35 : Math.max(0.65, Math.min(1.4, (m.cpi / m.tm) * 1.1));
+        pillarParts.var[3].scale.x = cpiRatio;
+      }
+    }
+
+    function initThreeScene() {
+      const host = document.getElementById(`three-canvas-host`);
+      if (!host || typeof THREE === `undefined`) {
+        renderSVGFallback(host);
+        return;
+      }
+
+      try {
+        const w = host.clientWidth || 640;
+        const h = host.clientHeight || 440;
+
+        threeScene = new THREE.Scene();
+        threeScene.background = new THREE.Color(getCSSVar(`--stage-bg`, `#f3eee1`));
+
+        threeCamera = new THREE.PerspectiveCamera(40, w / h, 0.1, 60);
+
+        threeRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: `high-performance` });
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        threeRenderer.setSize(w, h);
+        threeRenderer.shadowMap.enabled = true;
+        threeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        host.innerHTML = ``;
+        host.appendChild(threeRenderer.domElement);
+
+        // Lighting
+        const hemi = new THREE.HemisphereLight(0xfffdf8, 0xc9bfa8, 0.95);
+        threeScene.add(hemi);
+
+        const dirLight = new THREE.DirectionalLight(0xfff8eb, 1.15);
+        dirLight.position.set(5, 9, 6);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.camera.near = 1;
+        dirLight.shadow.camera.far = 25;
+        dirLight.shadow.camera.left = -5.5;
+        dirLight.shadow.camera.right = 5.5;
+        dirLight.shadow.camera.top = 5.5;
+        dirLight.shadow.camera.bottom = -5.5;
+        threeScene.add(dirLight);
+
+        // Book Page Pop-up Surface
+        const pageGeo = new THREE.BoxGeometry(8.2, 0.14, 4.8);
+        const pageMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(getCSSVar(`--surface-container-low`, `#fffdf8`)),
+          roughness: 0.85,
+          metalness: 0.02
+        });
+        pageMesh = new THREE.Mesh(pageGeo, pageMat);
+        pageMesh.position.set(0, -0.07, 0);
+        pageMesh.receiveShadow = true;
+        threeScene.add(pageMesh);
+
+        // Subtle Paper Grid Lines
+        const grid = new THREE.GridHelper(7.6, 12, 0xb08d57, 0xd9cfb8);
+        grid.position.y = 0.005;
+        threeScene.add(grid);
+
+        // Brass Baseline Rail connecting all 3 pillars
+        const railGeo = new THREE.BoxGeometry(5.6, 0.04, 0.08);
+        const railMat = new THREE.MeshStandardMaterial({ color: 0xb08d57, roughness: 0.4, metalness: 0.3 });
+        const rail = new THREE.Mesh(railGeo, railMat);
+        rail.position.set(0, 0.02, 0);
+        threeScene.add(rail);
+
+        // Recommendation Highlight Ring on the paper floor
+        const ringGeo = new THREE.RingGeometry(0.82, 0.96, 36);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xb08d57, side: THREE.DoubleSide });
+        recRingMesh = new THREE.Mesh(ringGeo, ringMat);
+        recRingMesh.rotation.x = -Math.PI / 2;
+        recRingMesh.position.set(0, 0.015, 0);
+        recRingMesh.userData.targetX = 0;
+        threeScene.add(recRingMesh);
+
+        // Build 3 Pillars
+        buildNonstatPillar(-2.35);
+        buildMusPillar(0);
+        buildVarPillar(2.35);
+
+        threeInitialized = true;
+        syncThreeColors();
+        bindStagePointerEvents(host);
+
+        const ro = new ResizeObserver(() => handleStageResize());
+        ro.observe(host);
+
+        if (threeAnimId) cancelAnimationFrame(threeAnimId);
+        animateThreeLoop();
+      } catch (_) {
+        renderSVGFallback(host);
+      }
+    }
+
+    function buildPillarBase(x, key) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, 0);
+      g.userData.pillarKey = key;
+      threeScene.add(g);
+      pillarGroups[key] = g;
+
+      const plinth = new THREE.Mesh(
+        new THREE.BoxGeometry(1.36, 0.12, 1.36),
+        new THREE.MeshStandardMaterial({ color: 0x3a404d, roughness: 0.65 })
+      );
+      plinth.position.y = 0.06;
+      plinth.castShadow = true;
+      plinth.receiveShadow = true;
+      plinth.userData.pillarKey = key;
+      g.add(plinth);
+      return g;
+    }
+
+    function buildNonstatPillar(x) {
+      const g = buildPillarBase(x, `nonstat`);
+      const navy = new THREE.Color(getCSSVar(`--data-1`, `#14213d`));
+      const gold = new THREE.Color(getCSSVar(`--outline`, `#b08d57`));
+      // 3 Strata + Judgmental Cap
+      const widths = [1.05, 0.88, 0.72, 0.56];
+      const baseH = [0.42, 0.42, 0.42, 0.24];
+      for (let i = 0; i < 4; i++) {
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(widths[i], baseH[i], widths[i]),
+          new THREE.MeshStandardMaterial({ color: i === 3 ? gold : navy, roughness: 0.45 })
+        );
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.pillarKey = `nonstat`;
+        mesh.userData.layerIndex = i;
+        g.add(mesh);
+        pillarParts.nonstat.push(mesh);
+      }
+    }
+
+    function buildMusPillar(x) {
+      const g = buildPillarBase(x, `mus`);
+      const brass = new THREE.Color(getCSSVar(`--data-2`, `#8a6a35`));
+      const navy = new THREE.Color(getCSSVar(`--data-1`, `#14213d`));
+      // 3 Dollar-Unit Cylindrical Stacks + Confidence Factor Crown
+      const radii = [0.54, 0.46, 0.38, 0.30];
+      const baseH = [0.42, 0.42, 0.42, 0.26];
+      for (let i = 0; i < 4; i++) {
+        const mesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(radii[i], radii[i], baseH[i], 28),
+          new THREE.MeshStandardMaterial({ color: i === 3 ? navy : brass, roughness: 0.38, metalness: 0.15 })
+        );
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.pillarKey = `mus`;
+        mesh.userData.layerIndex = i;
+        g.add(mesh);
+        pillarParts.mus.push(mesh);
+      }
+      // Floating Sampling Interval Ring
+      musSIRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.035, 12, 36),
+        new THREE.MeshStandardMaterial({ color: 0x14213d, roughness: 0.3 })
+      );
+      musSIRing.rotation.x = Math.PI / 2;
+      musSIRing.position.y = 0.85;
+      musSIRing.userData.pillarKey = `mus`;
+      g.add(musSIRing);
+    }
+
+    function buildVarPillar(x) {
+      const g = buildPillarBase(x, `var`);
+      const green = new THREE.Color(getCSSVar(`--data-3`, `#2d5a4a`));
+      const gold = new THREE.Color(getCSSVar(`--outline`, `#b08d57`));
+      // Base two-way beam + SD Core + Normal Cap + CPI Bracket
+      const specs = [
+        new THREE.BoxGeometry(1.22, 0.26, 0.64),
+        new THREE.CylinderGeometry(0.38, 0.46, 0.65, 24),
+        new THREE.BoxGeometry(0.84, 0.34, 0.72),
+        new THREE.BoxGeometry(1.18, 0.16, 0.34)
+      ];
+      for (let i = 0; i < 4; i++) {
+        const mesh = new THREE.Mesh(
+          specs[i],
+          new THREE.MeshStandardMaterial({ color: i === 3 ? gold : green, roughness: 0.42 })
+        );
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.pillarKey = `var`;
+        mesh.userData.layerIndex = i;
+        g.add(mesh);
+        pillarParts.var.push(mesh);
+      }
+    }
+
+    function bindStagePointerEvents(host) {
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      host.addEventListener(`pointerdown`, (e) => {
+        threeCamState.dragging = true;
+        threeCamState.lastX = e.clientX;
+        threeCamState.lastY = e.clientY;
+        threeCamState.movedDist = 0;
+      });
+
+      window.addEventListener(`pointermove`, (e) => {
+        if (!threeCamState.dragging) return;
+        const dx = e.clientX - threeCamState.lastX;
+        const dy = e.clientY - threeCamState.lastY;
+        threeCamState.movedDist += Math.hypot(dx, dy);
+        threeCamState.lastX = e.clientX;
+        threeCamState.lastY = e.clientY;
+        threeCamState.targetTheta = Math.max(-1.35, Math.min(1.35, threeCamState.targetTheta - dx * 0.008));
+        threeCamState.targetPhi = Math.max(0.18, Math.min(1.25, threeCamState.targetPhi + dy * 0.006));
+      });
+
+      window.addEventListener(`pointerup`, (e) => {
+        if (!threeCamState.dragging) return;
+        const wasClick = threeCamState.movedDist < 6;
+        threeCamState.dragging = false;
+        if (wasClick && threeRenderer && threeCamera) {
+          const rect = threeRenderer.domElement.getBoundingClientRect();
+          if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, threeCamera);
+            const hits = raycaster.intersectObjects(threeScene.children, true);
+            for (const hit of hits) {
+              const key = hit.object && hit.object.userData && hit.object.userData.pillarKey;
+              if (key) {
+                focusPillar(key);
+                break;
+              }
+            }
+          }
+        }
+      });
+
+      host.addEventListener(`wheel`, (e) => {
+        e.preventDefault();
+        threeCamState.targetRadius = Math.max(5.2, Math.min(12.5, threeCamState.targetRadius + e.deltaY * 0.005));
+      }, { passive: false });
+    }
+
+    function handleStageResize() {
+      const host = document.getElementById(`three-canvas-host`);
+      if (!host || !threeRenderer || !threeCamera) return;
+      const w = host.clientWidth || 640;
+      const h = host.clientHeight || 440;
+      threeCamera.aspect = w / h;
+      threeCamera.updateProjectionMatrix();
+      threeRenderer.setSize(w, h);
+    }
+
+    function animateThreeLoop() {
+      threeAnimId = requestAnimationFrame(animateThreeLoop);
+      if (!threeInitialized) return;
+
+      const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      const lerpFactor = reduced ? 1 : 0.12;
+
+      // Smooth camera orbit
+      threeCamState.theta += (threeCamState.targetTheta - threeCamState.theta) * lerpFactor;
+      threeCamState.phi += (threeCamState.targetPhi - threeCamState.phi) * lerpFactor;
+      threeCamState.radius += (threeCamState.targetRadius - threeCamState.radius) * lerpFactor;
+      threeCamState.lookX += (threeCamState.targetLookX - threeCamState.lookX) * lerpFactor;
+
+      const cx = threeCamState.lookX + threeCamState.radius * Math.sin(threeCamState.theta) * Math.cos(threeCamState.phi);
+      const cy = 1.15 + threeCamState.radius * Math.sin(threeCamState.phi);
+      const cz = threeCamState.radius * Math.cos(threeCamState.theta) * Math.cos(threeCamState.phi);
+      threeCamera.position.set(cx, cy, cz);
+      threeCamera.lookAt(threeCamState.lookX, 1.05, 0);
+
+      // Smooth heights & Exploded View
+      const targetEx = appState.explodedView ? 0.45 : 0;
+      currentExplode += (targetEx - currentExplode) * lerpFactor;
+
+      [`nonstat`, `mus`, `var`].forEach(key => {
+        currentHeights[key] += (targetHeights[key] - currentHeights[key]) * lerpFactor;
+        const hTotal = currentHeights[key];
+        const parts = pillarParts[key];
+        const weights = [0.28, 0.28, 0.26, 0.18];
+        let yCursor = 0.14;
+        parts.forEach((mesh, i) => {
+          const segScale = (hTotal * weights[i]) / 0.38;
+          mesh.scale.y = Math.max(0.45, segScale);
+          const halfH = (0.38 * mesh.scale.y) / 2;
+          mesh.position.y = yCursor + halfH + i * currentExplode;
+          yCursor += 0.38 * mesh.scale.y + 0.03;
+        });
+      });
+
+      if (musSIRing) {
+        musSIRing.position.y = 0.25 + currentHeights.mus * 0.55 + currentExplode * 1.5;
+      }
+
+      if (recRingMesh && typeof recRingMesh.userData.targetX === `number`) {
+        recRingMesh.position.x += (recRingMesh.userData.targetX - recRingMesh.position.x) * lerpFactor;
+      }
+
+      threeRenderer.render(threeScene, threeCamera);
+      updateProjectedHotspots();
+    }
+
+    function updateProjectedHotspots() {
+      const host = document.getElementById(`three-canvas-host`);
+      if (!host || !threeCamera) return;
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      if (!w || !h) return;
+
+      const coords = {
+        nonstat: new THREE.Vector3(-2.35, 0.38 + currentHeights.nonstat + currentExplode * 3.1, 0),
+        mus: new THREE.Vector3(0, 0.38 + currentHeights.mus + currentExplode * 3.1, 0),
+        var: new THREE.Vector3(2.35, 0.38 + currentHeights.var + currentExplode * 3.1, 0)
+      };
+
+      Object.keys(coords).forEach(k => {
+        const pin = document.getElementById(`pin-${k}`);
+        if (!pin) return;
+        const v = coords[k].project(threeCamera);
+        const px = (v.x * 0.5 + 0.5) * w;
+        const py = (-v.y * 0.5 + 0.5) * h;
+        pin.style.left = `${Math.max(68, Math.min(w - 68, px))}px`;
+        pin.style.top = `${Math.max(46, Math.min(h - 48, py))}px`;
+      });
+    }
+
+    function renderSVGFallback(host) {
+      if (!host) return;
+      host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%" aria-hidden="true">
+        <rect width="600" height="360" fill="none"/>
+        <line x1="70" y1="290" x2="530" y2="290" stroke="currentColor" stroke-width="2"/>
+        <rect x="115" y="160" width="76" height="130" fill="var(--data-1)"/>
+        <rect x="262" y="120" width="76" height="170" fill="var(--data-2)"/>
+        <rect x="409" y="90" width="76" height="200" fill="var(--data-3)"/>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       7. INISIALISASI & RESTORE STATE
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        }
+      } catch (_) {}
+
+      // Terapkan state yang dipulihkan
+      document.body.setAttribute(`data-paper-theme`, appState.paperTheme || `cream`);
+      [`cream`, `sepia`, `night`].forEach(t => {
+        const btn = document.getElementById(`theme-${t}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(t === appState.paperTheme));
+      });
+
+      const audioBtn = document.getElementById(`btn-audio`);
+      if (audioBtn) {
+        audioBtn.setAttribute(`aria-pressed`, String(appState.audioEnabled));
+        audioBtn.textContent = appState.audioEnabled ? `Audio Kertas: ON` : `Audio Kertas: OFF`;
+      }
+
+      document.body.classList.toggle(`teacher-mode`, Boolean(appState.teacherMode));
+      const teacherBtn = document.getElementById(`btn-teacher`);
+      if (teacherBtn) teacherBtn.setAttribute(`aria-pressed`, String(Boolean(appState.teacherMode)));
+
+      const explodeBtn = document.getElementById(`btn-explode`);
+      if (explodeBtn) explodeBtn.setAttribute(`aria-pressed`, String(Boolean(appState.explodedView)));
+
+      Object.keys(PRESETS).forEach(k => {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.activePreset === k);
+      });
+
+      if (appState.prediction) {
+        const opt = document.getElementById(`opt-${appState.prediction}`);
+        if (opt) opt.setAttribute(`aria-checked`, `true`);
+        const btnRev = document.getElementById(`btn-reveal`);
+        if (btnRev) btnRev.disabled = false;
+      }
+
+      if (appState.revealed && appState.prediction) {
+        const panel = document.getElementById(`reveal-panel`);
+        const verdict = document.getElementById(`reveal-verdict`);
+        const badge = document.getElementById(`predict-status-badge`);
+        if (panel) panel.hidden = false;
+        if (badge) badge.textContent = `Terbuka · Terverifikasi`;
+        if (verdict) {
+          verdict.className = appState.prediction === `var` ? `reveal-verdict is-correct` : `reveal-verdict is-review`;
+          verdict.textContent = appState.prediction === `var`
+            ? `Tebakan Anda Tepat (Opsi B: Variables Sampling).`
+            : `Perlu Revisi Konseptual: Untuk saldo kredit & salah saji dua arah, Variables Sampling (Opsi B) lebih tepat.`;
+        }
+      }
+
+      initThreeScene();
+      renderAllUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
